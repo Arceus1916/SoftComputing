@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/venv/
+venv/
+.venv/
+
+# Runtime database and transient uploads
+backend/database/*.db
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/database/.gitkeep
+
+# Node / Vite frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.vercel
