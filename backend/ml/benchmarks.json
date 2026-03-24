@@ -1,0 +1,885 @@
+{
+  "dataset": {
+    "num_classes": 13,
+    "classes": [
+      "AriMac",
+      "Coilia",
+      "CryTru",
+      "DenRus",
+      "HexSag",
+      "JohBel",
+      "JohCar",
+      "Nemcae",
+      "OstMil",
+      "OtoRub",
+      "PanMic",
+      "PliArg",
+      "Setipinna"
+    ],
+    "train_total": 243,
+    "test_total": 130
+  },
+  "models": {
+    "neuro_fuzzy": {
+      "name": "Neuro-Fuzzy ResNet-18",
+      "accuracy": 0.8692307692307693,
+      "macro_precision": 0.929070929070929,
+      "macro_recall": 0.8692307692307693,
+      "macro_f1": 0.8643298334593882,
+      "correct": 113,
+      "total": 130,
+      "avg_inference_ms": 65.28,
+      "per_class": {
+        "AriMac": {
+          "correct": 6,
+          "total": 10,
+          "accuracy": 0.6,
+          "train_samples": 18
+        },
+        "Coilia": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        },
+        "CryTru": {
+          "correct": 5,
+          "total": 10,
+          "accuracy": 0.5,
+          "train_samples": 18
+        },
+        "DenRus": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "HexSag": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "JohBel": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "JohCar": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "Nemcae": {
+          "correct": 3,
+          "total": 10,
+          "accuracy": 0.3,
+          "train_samples": 18
+        },
+        "OstMil": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "OtoRub": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 19
+        },
+        "PanMic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "PliArg": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "Setipinna": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          6,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          4,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "stft_da": {
+      "name": "STFT-DA (Fourier + LDA)",
+      "accuracy": 0.9230769230769231,
+      "macro_precision": 0.9314296814296814,
+      "macro_recall": 0.9230769230769231,
+      "macro_f1": 0.923943961095664,
+      "correct": 120,
+      "total": 130,
+      "avg_inference_ms": 65.28,
+      "per_class": {
+        "AriMac": {
+          "correct": 7,
+          "total": 10,
+          "accuracy": 0.7,
+          "train_samples": 18
+        },
+        "Coilia": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        },
+        "CryTru": {
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "train_samples": 18
+        },
+        "DenRus": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "HexSag": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "JohBel": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "JohCar": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "Nemcae": {
+          "correct": 7,
+          "total": 10,
+          "accuracy": 0.7,
+          "train_samples": 18
+        },
+        "OstMil": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 18
+        },
+        "OtoRub": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 19
+        },
+        "PanMic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "PliArg": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "Setipinna": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          7,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    "ensemble": {
+      "name": "Hybrid Ensemble (0.4 NF + 0.6 STFT)",
+      "accuracy": 0.9461538461538461,
+      "macro_precision": 0.9515151515151516,
+      "macro_recall": 0.9461538461538462,
+      "macro_f1": 0.9466924887977519,
+      "correct": 123,
+      "total": 130,
+      "avg_inference_ms": 65.28,
+      "per_class": {
+        "AriMac": {
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "train_samples": 18
+        },
+        "Coilia": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        },
+        "CryTru": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 18
+        },
+        "DenRus": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "HexSag": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "JohBel": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "JohCar": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "Nemcae": {
+          "correct": 8,
+          "total": 10,
+          "accuracy": 0.8,
+          "train_samples": 18
+        },
+        "OstMil": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 18
+        },
+        "OtoRub": {
+          "correct": 9,
+          "total": 10,
+          "accuracy": 0.9,
+          "train_samples": 19
+        },
+        "PanMic": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 19
+        },
+        "PliArg": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 18
+        },
+        "Setipinna": {
+          "correct": 10,
+          "total": 10,
+          "accuracy": 1.0,
+          "train_samples": 20
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          9,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          9,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ]
+    }
+  }
+}
