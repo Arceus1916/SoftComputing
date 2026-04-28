@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: otolith-classifier-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: CORS_ORIGINS
+        value: "*"
