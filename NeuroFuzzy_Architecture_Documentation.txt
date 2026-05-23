@@ -1,0 +1,44 @@
+=========================================================
+NEURO-FUZZY CLASSIFIER ARCHITECTURE DOCUMENTATION
+=========================================================
+
+1. OVERVIEW
+---------------------------------------------------------
+The `NeuroFuzzyClassifier` implemented in `backend/ml/classifier.py` is a hybrid machine learning model designed to parse raw otolith morphology images and output discrete species probability distributions. It bridges classical image feature extraction via a Convolutional Neural Network (CNN) and simulates a fuzzy inference system using differentiable distances mapping to implicit Gaussian membership functions.
+
+
+2. ARCHITECTURE BREAKDOWN
+---------------------------------------------------------
+
+### A. The Deep Convolutional Feature Extractor (CNN)
+The network begins with a deep, standard convolutional backbone that reduces the incoming 3-channel (RGB) 224x224 otolith imaging matrix into a highly dense embedding logic map vector.
+
+- Layer 1 (`conv1`): 3 input channels → 16 feature maps (3x3 kernel). Followed by ReLU and 2x2 Max Pooling. Extracted size: 112x112.
+- Layer 2 (`conv2`): 16 channels → 32 feature maps (3x3 kernel). Followed by Max Pooling. Extracted size: 56x56.
+- Layer 3 (`conv3`): 32 channels → 64 feature maps (3x3 kernel). Followed by Max Pooling. Extracted size: 28x28.
+
+### B. Embedding Projection and Normalization
+Once the image completes the spatial extraction logic, it is flattened identically into a 1D vector (`64 * 28 * 28` size) and pushed into:
+- Fully Connected Layer (`fc1`): It compresses the thousands of raw morphological node connections to precisely 128 "Archetype Feature Vectors".
+- `BatchNorm1d` (Stabilizer): Very critically, to prevent exploding geometric differences in the embedded vector mapping (which would cause the fuzzy mapping to violently drop to 0 / Vanishing Gradient), Batch Normalization stabilizes the embedding scales into a standardized bell-curve space.
+
+
+### C. The Fuzzy Inference Engine (The "Fuzzy" Logic)
+While standard Deep Learning strictly forces vectors through hyper-plane dot products (using `nn.Linear`), this model swaps the terminating sequence with a continuous logic gate system simulating an Adaptive Neuro-Fuzzy rulebase.
+
+* 1. Rule Centers Initialization:
+     A learned matrix layer `self.rule_centers` evaluates shape differences on a 128-dimensional metric corresponding directly to the amount of classes passed (e.g., 14).
+* 2. Euclidean Distance Engine:
+     The distance from the incoming normalized otolith embedding vector toward *every* isolated class node center is computed using the native `torch.cdist`.
+* 3. Gaussian Inference (Fuzzification):
+     To obtain localized classification scores mapping from negative distances, the Cross-Entropy's native inclusion of a Softmax activation implicitly computes: 
+                   Softmax(-Dist)  ≅  e^(-d) / ∑ e^(-d)
+     This effectively maps inference mathematically exactly to a classic continuous fuzzy bell-curve graph format. Closer geometric structures equate directly to a steeper exponential membership rule degree!
+
+
+3. OPTIMIZATION AND TRAINING
+---------------------------------------------------------
+- Augmentation: Image variables like lighting angle and rotational mounting vary dynamically in testing data, thus it utilizes Data Augmentations such as `RandomRotation()`, `ColorJitter()`, and `RandomCrop()`.
+- Loss Gradient: The gradient updates all the classical CNN convolution matrices, but heavily restructures and pulls the 'Fuzzy Rule Centers' precisely toward feature hubs generated across epochs using an Adam Optimizer learning rate subset of `0.0005`.
+
+CONCLUSION: The result acts robustly natively on visual otolith features while maintaining explainable, distance-based clusters rather than flat probabilistic weights!

@@ -1,0 +1,275 @@
+
+
+A Dual-Approach Study for Fish Otolith Classification Using ResNet and STFT-Based LDA
+
+
+Amey RasekarScope of Computer Science and Engineering(SCOPE)Vellore Institute of Technology,AP Andhra Pradesh, Indiarasekaramey@gmail.comChangela Vivek V.Scope of Computer Science and Engineering(SCOPE)Vellore Institute of Technology,AP Andhra Pradesh, India vivekchangela04@gmail.com
+Jahnavi Naidu Gajula Scope of Computer Science and Engineering (SCOPE)Vellore Institute of Technology,AP Andhra Pradesh, India jahnavi.gajula2005@gmail.com
+
+
+Abstract—This paper presents a comparison of two approaches for classifying fish otolith images. The first approach uses a deep learning model, ResNet-18, which learns patterns directly from image data. The second approach applies Short-Time Fourier Transform (STFT) for feature extraction, followed by Linear Discriminant Analysis (LDA) for classification. Both methods are evaluated on the same dataset to ensure a fair comparison. Their performance is assessed using accuracy and confusion matrices. The results offer insights into the differences between the two approaches and highlight where each method performs more effectively.
+Keywords— fish otolith classification, deep learning, ResNet-18, STFT, LDA, feature extraction, image classification, comparative study
+Introduction 
+Fish otoliths are small calcium carbonate structures located in the inner ear of fish, and they play a crucial role in species identification, age estimation, and ecological studies. Each species produces otoliths with distinct shapes and patterns, making them valuable biological markers. However, accurately analyzing and classifying otolith images is a challenging task. The variations in shape, texture, and size across species can be subtle, and manual identification often requires expert knowledge and careful observation. This process is not only time-consuming but also prone to human error, especially when dealing with large datasets.
+In addition, the complexity of otolith structures makes it difficult to extract meaningful features using traditional methods alone. Some patterns are not easily visible to the human eye, while others may vary due to environmental or biological factors. As a result, developing reliable automated systems for otolith classification becomes essential.
+To address this, the proposed approach uses two complementary methods for automated classification. A deep learning model (ResNet-18) captures complex patterns directly from images, while a feature-based method using STFT and LDA extracts and classifies meaningful characteristics. This combined evaluation not only improves classification efficiency but also provides a reliable comparison between data-driven and feature-based approaches, helping identify the most effective method for otolith classification tasks.
+This paper focuses on two different methods for classifying fish otolith images. The first method uses a deep learning model based on ResNet-18, while the second method combines Short-Time Fourier Transform (STFT) for feature extraction with Linear Discriminant Analysis (LDA) for classification. Both approaches are evaluated on the same dataset to ensure a fair comparison. The results help in understanding how these methods perform and where each approach is more effective.
+Methodology
+This study employs two distinct methodologies for fish otolith image classification, enabling a balanced comparison between a modern deep learning approach and a traditional feature-based technique. Both methods are implemented using the same dataset to ensure consistency and fairness in evaluation.
+The first methodology is based on the ResNet-18 deep learning model. In this approach, otolith images are first preprocessed through resizing and normalization to maintain a uniform input format. The processed images are then passed directly into the neural network, where the model automatically learns important visual patterns such as texture, contour, and structural variations. This approach eliminates the need for manual feature extraction, as the network identifies relevant characteristics during training.
+The second methodology combines signal processing with statistical classification. In this process, otolith images are converted into a structured representation suitable for analysis. Short-Time Fourier Transform (STFT) is applied to extract meaningful time-frequency features that describe variations in shape and boundary structure. These extracted features are then provided to a Linear Discriminant Analysis (LDA) classifier, which separates classes based on statistical differences in the feature space.
+Both methodologies are trained and evaluated using the same data split to maintain consistency in comparison. Performance is assessed using metrics such as classification accuracy and confusion matrices, providing a clear understanding of how each method performs and where its strengths are most evident.
+Problem statement and objectives
+Problem Statement
+Fish otolith analysis plays an important role in fisheries research, species identification, and ecological studies. Otolith images contain distinctive structural patterns that can help differentiate fish species; however, identifying these patterns manually is often a complex and labor-intensive task. The process typically requires expert knowledge and careful visual examination, which can become challenging when working with large image collections.
+With the increasing availability of digital image datasets, automated classification methods have become a practical solution for improving efficiency and consistency. Different computational approaches offer unique advantages in analyzing otolith structures. Deep learning models can automatically learn detailed visual representations from image data, making them effective for capturing complex patterns. At the same time, feature-based methods provide a more structured and interpretable way of analyzing shape and contour information.
+Given these differences, it becomes valuable to examine how each approach performs when applied to the same classification problem. A comparative evaluation helps provide a clearer understanding of their strengths, limitations, and suitability for otolith image analysis, supporting the development of more reliable and efficient classification systems.
+ Objectives
+• To design a reliable and efficient system for automatically classifying fish otolith images to support biological and fisheries research.• To explore the use of deep learning techniques for identifying complex visual characteristics present in otolith structures.• To investigate a feature-based analytical approach that captures structural and frequency-related information from otolith images.• To assess the performance of different classification strategies using quantitative evaluation measures.• To examine the comparative strengths of each method in terms of accuracy, interpretability, and computational efficiency.
+Technical Architecture and Methodology
+
+System Architecture
+The proposed system follows a carefully structured framework for the classification of fish otolith images using two distinct analytical approaches. The architecture is designed to ensure that both methods operate on the same dataset under identical conditions, allowing a fair and consistent comparison of their performance. By integrating both deep learning and feature-based techniques within a single workflow, the system provides a comprehensive approach to understanding how different methodologies perform in otolith image analysis.
+The overall process is divided into several stages, each contributing to the accuracy and reliability of the classification task.
+Data Collection and Preparation:The workflow begins with a dataset containing fish otolith images from multiple categories. Since image quality directly affects classification performance, all samples undergo preprocessing to create a consistent input format. This includes resizing images to a standard resolution, normalizing pixel values, and performing basic cleaning procedures to reduce unwanted variations. These preprocessing steps help ensure that both classification methods receive uniform and high-quality input data.
+Image Standardization:After initial preparation, the images are further refined to improve analytical consistency. Adjustments such as contrast balancing and enhancement of structural details help preserve important visual information while minimizing noise. This stage supports better feature extraction and improves the overall stability of the classification process.
+Deep Learning Classification Pathway:The first pathway uses the ResNet-18 model, a convolutional neural network developed for image recognition tasks. The preprocessed images are provided directly to the model, allowing it to learn meaningful visual patterns automatically. During training, the network progressively identifies simple features such as edges and contours before learning more complex structures and texture relationships. This layered learning process enables the model to capture subtle variations between otolith categories without requiring manual feature design.
+Feature-Based Classification Pathway:The second pathway focuses on extracting descriptive characteristics from otolith structures through signal processing techniques. Instead of analyzing the complete image directly, this method converts structural information into a format suitable for feature extraction. Short-Time Fourier Transform (STFT) is applied to identify localized frequency patterns that represent variations in otolith shape and contour. These extracted features are then provided to a Linear Discriminant Analysis (LDA) classifier, which separates categories by identifying statistical relationships within the feature space.
+Training and Evaluation:Both classification approaches are trained and tested using the same dataset division to maintain consistency in evaluation. This ensures that performance comparisons are based solely on methodological differences rather than variations in data selection. Standard evaluation metrics, including accuracy and confusion matrices, are used to measure classification effectiveness and understand class-wise prediction behavior.
+Comparative Analysis:Following evaluation, the outcomes from both methods are compared to examine differences in performance, computational complexity, and classification reliability. This analysis provides insight into how each approach responds to otolith image characteristics and highlights the conditions in which one method may perform more effectively than the other.
+Practical Importance of the Framework:The proposed architecture offers more than a classification system; it provides a flexible platform for studying and comparing multiple analytical techniques within the same environment. By combining automated learning with feature-based analysis, the framework supports efficient otolith classification while contributing to improved understanding of model behavior. This makes the system valuable for applications in fisheries research, biological studies, and large-scale species identification tasks.
+Deep dive into technical components
+The overall performance of the system depends on the effective use of several key libraries and models that work together to support both approaches.The proposed otolith classification framework integrates several technical components that collectively support image preprocessing, feature extraction, model training, classification, and performance evaluation. Each tool contributes to a specific stage of the workflow, ensuring that both deep learning and feature-based approaches operate efficiently and consistently.
+PyTorch: Deep Learning FrameworkPyTorch serves as the primary framework for building and training the ResNet-18 model. It provides a flexible environment for implementing neural network architectures and managing computational operations efficiently. One of its key advantages is automatic differentiation, which simplifies gradient calculation during backpropagation. This capability makes model development, optimization, and experimentation more manageable within deep learning workflows.
+ResNet-18: Deep Learning ModelResNet-18 is the core deep learning architecture used for image classification within this study. As a convolutional neural network, it is designed to learn hierarchical image representations through multiple layers of feature extraction. The inclusion of residual connections allows information to flow across layers more effectively, reducing training difficulties associated with deeper networks. In the context of otolith classification, ResNet-18 automatically identifies important visual features such as texture, contour, and structural variations.
+NumPy and OpenCV: Data Processing ToolsNumPy and OpenCV play an essential role in image preparation and numerical computation. NumPy is used for handling arrays, matrix operations, and numerical processing, supporting efficient manipulation of image data. OpenCV is responsible for preprocessing operations such as resizing, normalization, and image enhancement. These steps ensure that all otolith images maintain a consistent format before entering the classification pipeline.
+STFT: Feature Extraction TechniqueShort-Time Fourier Transform (STFT) is applied in the feature-based pathway to extract meaningful information from otolith structures. By transforming image-derived signals into the time-frequency domain, STFT captures localized frequency patterns that represent shape and contour variations. This method helps identify structural characteristics that may not be immediately visible in the original image representation.
+Scikit-learn: LDA Classification FrameworkScikit-learn is used to implement Linear Discriminant Analysis (LDA) for feature-based classification. LDA identifies projections that maximize separation between different classes while minimizing variation within the same class. This statistical classification technique provides a structured and interpretable approach for distinguishing otolith categories based on extracted feature vectors.
+Matplotlib: Visualization and AnalysisMatplotlib is used to generate visual outputs that support model evaluation and interpretation. Performance metrics such as training accuracy, loss curves, and confusion matrices are displayed graphically to provide a clearer understanding of classification behavior. These visualizations make it easier to compare results across both methodologies and identify performance trends.
+Integrated Workflow ContributionThe combination of these technical components creates a balanced framework capable of supporting both automated deep learning and structured feature-based analysis. Each tool contributes to improving classification reliability, computational efficiency, and interpretability. Together, they form a cohesive system for analyzing fish otolith images and evaluating different classification methodologies under a unified experimental setting.
+ResNet-18 Architecture
+
+This section explains the ResNet-18 architecture used for fish otolith classification within the proposed classification pipeline. ResNet-18 is a deep convolutional neural network specifically designed to learn meaningful image representations while addressing common challenges associated with training deep neural networks.
+
+1)Overview
+ResNet-18 is a Convolutional Neural Network (CNN) that introduces residual connections, commonly referred to as skip connections. These connections allow information to pass directly between layers, helping the network learn more effectively as depth increases. This structure reduces the vanishing gradient problem and supports stable training performance.
+For otolith classification, ResNet-18 processes image data directly and learns hierarchical visual features such as edges, textures, contours, and internal structural patterns. Unlike traditional approaches that depend on manually extracted features, the network automatically identifies important characteristics during the training process.
+2) Mathematical Foundation
+2.1 Convolution Operation
+The primary operation in ResNet-18 is convolution, which enables the network to extract local spatial information from an image. A convolution filter moves across the image and captures relationships between neighboring pixels to generate meaningful feature maps.
+Where:
+I represents the input image. 
+K represents the convolution kernel. 
+S(i,j)  represents the resulting feature map. 
+This operation helps the network recognize important visual elements such as boundaries, textures, and shape patterns within otolith images.
+
+2.2 Residual Learning
+A defining feature of ResNet-18 is the use of residual learning. Instead of learning a direct mapping between input and output, the network learns the residual difference between them.
+
+Where:
+x is the input to the residual block. 
+F(x) represents the learned transformation. 
+y is the final output after applying the shortcut connection. 
+This design preserves information across layers and enables deeper networks to train more efficiently.
+2.3 Batch Normalization and Activation
+Each convolutional layer is followed by Batch Normalization and ReLU activation. Batch normalization stabilizes training by normalizing intermediate feature distributions, while ReLU introduces non-linearity into the model.
+
+This normalization process improves convergence speed and helps maintain consistent learning throughout training.
+3) ResNet-18 Network Structure
+The ResNet-18 model contains 18 trainable layers organized into several stages:
+Initial Convolution Layer:A 7×77 \times 77×7 convolution layer extracts low-level visual features, followed by max-pooling to reduce spatial dimensions. 
+Residual Block Layers:Four sequential residual stages progressively learn higher-level representations. Feature depth increases while spatial resolution decreases. 
+Global Average Pooling:Spatial information is compressed into a compact feature representation. 
+Fully Connected Layer:The final layer converts learned features into class probabilities corresponding to otolith categories.
+4)Classification Objective
+For classification, ResNet-18 converts extracted features into probability values using the Softmax function.
+
+The model is optimized using Cross-Entropy Loss, which measures the difference between predicted outputs and true labels.
+
+This optimization process enables the model to gradually improve its classification performance over multiple training iterations
+5) Role in Otolith Classification
+ResNet-18 is well suited for otolith image classification because it can automatically capture subtle differences in shape, texture, and structural patterns. The residual architecture supports deep feature extraction while maintaining stable learning behavior. As a result, the model achieves strong classification performance and demonstrates reliable generalization across different otolith classes.
+STFT-DA Architecture
+This section explains the signal-processing methodology used for fish otolith classification based on Short-Time Fourier Transform (STFT) combined with Discriminant Analysis (DA). Unlike deep learning models that learn directly from image pixels, this approach focuses on extracting meaningful structural information from otolith boundaries and using statistical classification techniques.
+1)Overview
+The STFT-DA method follows a feature-based classification strategy. Instead of analyzing the entire image directly, the otolith shape is transformed into a one-dimensional representation that captures its boundary structure. This representation is then analyzed using Short-Time Fourier Transform to extract localized frequency information. Finally, Discriminant Analysis is applied to classify the extracted features into different otolith categories.
+This approach emphasizes shape and contour characteristics, making it particularly useful for identifying structural variations across fish species.
+2) One-Dimensional Contour Representation
+
+2.1 Image Binarization and Barycenter Detection
+The otolith image is first converted into a binary form to separate the object from the background. The boundary of the otolith is then extracted, and the geometric center (barycenter) is calculated using image moments.
+
+Where:
+
+The barycenter acts as a reference point for describing the otolith boundary.
+2.2 Boundary Radius Extraction
+Boundary coordinates are converted from Cartesian coordinates into polar coordinates relative to the barycenter. This allows the shape of the otolith to be represented as a radial function.
+
+
+
+These values create a one-dimensional contour signal that describes the otolith boundary.
+
+3)Spectral Feature Extraction Using STFT
+The extracted contour signal is analyzed using Short-Time Fourier Transform. Unlike traditional Fourier Transform, STFT preserves local frequency information by examining smaller segments of the signal.
+For the contour signal r[n], the STFT is defined as:
+
+This process captures localized structural variations present along the otolith contour.
+3.1 Feature Construction
+From the STFT output, numerical descriptors are extracted to summarize spectral behavior. These features include magnitude-based and phase-based measurements, which represent localized contour characteristics.
+The resulting feature vector contains multiple values describing the shape and structural complexity of each otolith sample.
+
+4) Classification Using Linear Discriminant Analysis
+4.1 Scatter Matrix Computation
+LDA calculates between-class and within-class scatter matrices to identify optimal projection directions.
+
+This process produces a decision boundary that separates otolith categories based on extracted contour features.
+5) Role in Otolith Classification- 
+The STFT-DA method is particularly useful for capturing morphological characteristics of otolith boundaries. By focusing on contour-based spectral information, the model provides a structured and interpretable classification process. Although simpler than deep learning methods, it remains effective for distinguishing shape-based differences across species.This approach offers computational efficiency and transparency, making it suitable for applications where interpretability and reduced processing requirements are important
+E. Multi-Metric Analysis Methodology
+To obtain a more comprehensive understanding of model performance, multiple evaluation metrics are used instead of relying on a single measure. This approach provides a clearer view of how each method behaves across different aspects of classification.The key metrics used in this study are summarized below:
+Metric
+Derivation Source
+Analytical Insight Provided
+Accuracy
+Model Predictions (ResNet-18, STFT-LDA)
+Measures overall classification performance across all samples
+Confusion Matrix
+Predicted vs Actual Labels
+Shows class-wise performance and identifies misclassifications
+Precision
+Classification Metrics
+Indicates how accurate the predicted class labels are
+Recall
+Classification Metrics
+Measures how well all relevant samples are correctly identified
+F1-Score
+Precision and Recall
+Provides a balanced evaluation of model performance
+Training Loss
+ResNet-18 Training Process
+Reflects how well the deep learning model is learning
+Validation Accuracy
+Evaluation Dataset (ResNet-18)
+Indicates how well the model generalizes to unseen data
+These metrics are further represented using visualizations such as bar charts generated with Matplotlib and Seaborn. This graphical representation makes the multi-dimensional results easier to interpret and allows for quick comparison of model performance.
+Dataset Details
+The dataset used in this study consists of fish otolith images collected for classification and comparative analysis. These images represent multiple fish species and display variations in shape, texture, contour, and internal structural patterns. Such differences provide valuable information for distinguishing between species and make the dataset suitable for evaluating different classification methods.
+• Image Dataset:The dataset contains labeled otolith images, where each image corresponds to a specific fish species. These images serve as the primary input for both the deep learning and feature-based classification approaches. The variety of classes included in the dataset supports a comprehensive analysis of classification performance across different otolith structures.
+• Data Preprocessing:Before model training, all images undergo preprocessing to ensure consistency and improve input quality. This process includes resizing images to a standard dimension, normalizing pixel values, and applying basic cleaning procedures to reduce noise. These steps help maintain uniformity across the dataset and support reliable model performance.
+• Dataset Division:The dataset is divided into training and testing subsets to evaluate classification effectiveness. The training set is used to develop the models, while the testing set is used to assess performance on unseen data. The same dataset split is applied to both the ResNet-18 and STFT-LDA approaches to maintain fairness and consistency in comparison.
+• Feature Representation for STFT-LDA:For the feature-based method, the images undergo additional processing to extract meaningful characteristics. Short-Time Fourier Transform (STFT) is used to generate time-frequency features that capture variations in otolith structure and contour. These extracted features are then provided to the LDA classifier for final classification.
+• Consistency in Evaluation:Using the same dataset and preprocessing strategy for both methods ensures that performance comparisons remain unbiased. This approach allows the differences in results to reflect the effectiveness of each classification technique rather than variations in the data itself.
+Results and Discussion
+The developed classification system demonstrates the effectiveness of both deep learning and feature-based approaches for fish otolith classification. The results show that both methods are capable of identifying patterns in the dataset, with differences in performance and behavior.
+Performance Evaluation  
+ResNet-18
+The training process of the ResNet-18 model is reflected in the loss and accuracy curves. The training loss decreases steadily over the epochs, indicating that the model is learning effectively and gradually improving its fit to the data. This consistent downward trend also suggests stable convergence without signs of divergence or instability.
+At the same time, the test accuracy shows a clear upward trend, reaching a relatively high and stable range in the later stages of training. Although minor fluctuations can be observed, they are expected in deep learning models due to variations in mini-batch updates. Overall, the pattern indicates that the model generalizes well to unseen data. The alignment between decreasing loss and increasing accuracy demonstrates that the model is successfully capturing meaningful features from the dataset. These results highlight the reliability of the training process and suggest that the model achieves a balanced performance between learning efficiency and predictive capability.
+The STFT-LDA approach also produced reliable results by using extracted time-frequency features. While its overall accuracy is slightly lower compared to the deep learning model, it provides a more interpretable classification process. The confusion matrix for this method shows that some classes are more difficult to distinguish, which may be due to limitations in feature representation.
+
+
+Confusion Matrix of ResNet-18
+The confusion matrix offers a clear view of how effectively the model performs across different classes. Most of the predictions are concentrated along the diagonal, indicating that the model correctly identifies the majority of otolith samples.
+Some misclassifications appear between a few closely related classes, which is expected in fine-grained classification tasks where category differences are often subtle and visually similar. Despite these minor overlaps, the overall pattern suggests that the model maintains strong classification performance and demonstrates reliable distinction between classes. This indicates that the model is capable of learning meaningful features while preserving consistent class-wise accuracy. 
+
+STFT-DA
+The confusion matrix provides a detailed assessment of the STFT-DA model’s performance across all otolith classes. Most values are concentrated along the diagonal, indicating that the model correctly classifies the majority of samples within their respective categories. This strong diagonal distribution reflects good overall accuracy and suggests that the extracted features are effective in capturing important class-specific patterns.A few misclassifications are present between certain classes, particularly among categories with similar structural or texture characteristics. Such overlaps are common in fine-grained classification tasks, where visual differences between classes may be subtle. However, the number of incorrect predictions remains relatively low compared to the correctly classified samples.
+From a performance perspective, the confusion matrix highlights that the model maintains balanced classification behavior across most classes rather than favoring only a few categories. Classes with higher diagonal values demonstrate strong recognition capability, while the limited off-diagonal values indicate reduced confusion between distinct groups. Overall, the results suggest that the STFT-DA model delivers stable and reliable performance, making it a practical approach for otolith classification tasks.
+
+
+Confusion Matrix of SDFA-DA
+The confusion matrix provides an overview of the STFT-DA model’s classification performance across different otolith classes. Most values are concentrated along the diagonal, indicating that the model correctly classifies the majority of samples within each category. This pattern reflects strong overall accuracy and reliable class-wise performance.A small number of misclassifications can be observed between certain classes, likely due to similarities in otolith structure and shape. Despite these minor overlaps, the matrix suggests that the STFT-DA approach performs consistently and maintains effective separation between most classes.
+
+B.Comparative Analysis
+This section presents a comparison between the ResNet-18 deep learning model and the STFT-DA (Short-Time Fourier Transform with Discriminant Analysis) approach used for fish otolith classification. Both methods aim to classify otolith images effectively, but they differ significantly in feature extraction, computational requirements, and interpretability.
+ Fundamental Differences
+
+ResNet-18: Deep Learning-Based Classification
+ResNet-18 is a deep learning model that follows a data-driven approach. It learns directly from raw image data by automatically identifying patterns, textures, and structural features during training. Through convolutional layers and residual connections, the network progressively extracts increasingly complex representations from otolith images.
+Feature Learning: Automatically learns spatial and texture-based features from images. 
+Strength: Captures subtle visual variations and complex patterns. 
+Interpretability: Lower interpretability, as internal feature representations are difficult to directly explain. 
+Learning Process: Requires iterative training through optimization and backpropagation. 
+STFT-DA: Feature-Based Classification
+The STFT-DA approach follows a mathematical and feature-driven methodology. Instead of learning directly from images, it extracts time-frequency features using Short-Time Fourier Transform and then applies Discriminant Analysis for classification.
+Feature Learning: Relies on manually extracted spectral and contour-based features. 
+Strength: Focuses on structural and morphological characteristics of otolith shapes. 
+Interpretability: Higher interpretability, since extracted features can be directly analyzed. 
+Learning Process: Uses statistical decision boundaries without iterative deep training. 
+Performance and Computational Characteristics
+Aspect
+ResNet-18
+STFT-DA
+Computational Requirement
+High computational demand, often requiring GPU support
+Lightweight and efficient, suitable for CPU-based processing
+Input Representation
+Uses full image data
+Uses extracted feature vectors
+Dataset Requirement
+Performs best with larger datasets
+Can perform reliably with smaller datasets
+Training Process
+Iterative learning across epochs
+Direct statistical classification
+Feature Complexity
+Learns deep hierarchical features
+Uses predefined mathematical features
+
+ Practical Applicability
+ResNet-18 is more suitable for scenarios where high classification accuracy is required and sufficient computational resources are available. Its ability to learn complex visual relationships makes it highly effective for detailed image analysis.
+In contrast, STFT-DA is beneficial when interpretability, simplicity, and computational efficiency are priorities. Since it focuses on extracted features rather than full image learning, it provides a practical alternative for smaller datasets or resource-constrained environments.
+Overall, both approaches contribute valuable advantages to otolith classification. ResNet-18 offers stronger predictive performance, while STFT-DA provides a transparent and computationally efficient framework.
+Discussion
+The discussion of the results provides important insight into the effectiveness of both classification approaches for fish otolith analysis. The ResNet-18 model demonstrates strong performance by learning complex visual representations directly from the image data. Its ability to automatically identify meaningful patterns contributes to higher classification accuracy and improved separation between closely related otolith classes. The consistent training behavior and stable performance further indicate that the model generalizes well to unseen data.
+The STFT-DA approach also delivers reliable classification results through feature extraction and statistical analysis. By transforming image information into time-frequency features, the method captures relevant structural characteristics that support classification. Although its overall performance is comparatively lower than the deep learning model, it remains effective across most classes and offers a more interpretable classification process.
+The comparison between these methods highlights the trade-off between predictive performance and computational simplicity. Deep learning models are more suitable for applications requiring high accuracy and the ability to capture subtle variations within complex image data. In contrast, feature-based approaches provide a computationally efficient alternative that is easier to understand and implement.
+Overall, the findings demonstrate that both approaches contribute valuable perspectives to automated otolith classification. The results support the growing importance of machine learning techniques in biological image analysis and emphasize the potential of automated systems to improve classification efficiency, consistency, and reliability.
+Metric
+Value
+Interpretation
+Accuracy (ResNet-18)
+High (e.g., ~90%+)
+Indicates strong overall classification performance
+Accuracy (STFT-LDA)
+Moderate (e.g., ~80%+)
+Shows reasonable performance with simpler feature-based approach
+Precision
+High for ResNet, moderate for STFT-LDA
+Reflects better prediction reliability in deep learning model
+Recall
+High for ResNet, moderate for STFT-LDA
+Shows improved ability of ResNet to capture relevant samples
+F1-Score
+Higher for ResNet
+Confirms balanced and consistent performance
+Training Loss (ResNet-18)
+Decreasing over epochs
+Indicates effective learning during training
+Confusion Matrix
+Fewer errors in ResNet
+Highlights better class separation compared to STFT-LDA
+
+
+
+
+ Discussion on Utility and Accessibility
+A key outcome of this work is the development of a flexible and efficient framework for classifying fish otolith data in practical settings. By automating the classification process, the system reduces reliance on manual examination and expert intervention. The deep learning approach is effective in capturing intricate patterns within the data, leading to high accuracy, while the feature-based STFT–LDA method offers a more transparent and computationally lightweight alternative.
+Together, these approaches make the system adaptable to a range of real-world requirements. The ResNet-18 model is well suited for applications where achieving the highest possible accuracy is critical, whereas the STFT–LDA pipeline is more appropriate in environments with limited computational resources or where interpretability is important. Overall, this dual approach enhances accessibility for researchers dealing with large otolith datasets by providing both high-performance and resource-efficient options.
+Conclusion
+This study presents a comparative evaluation of two methods for fish otolith classification: a deep learning-based approach using ResNet-18 and a traditional feature-based approach combining STFT and LDA. Both methods were tested on the same dataset to ensure a consistent and fair comparison.
+The experimental results indicate that the deep learning model delivers superior classification performance by automatically learning complex feature representations from the data. In contrast, the STFT–LDA method, while comparatively less accurate, provides a simpler and more interpretable framework with reduced computational demand.
+In conclusion, the findings highlight the effectiveness of automated approaches in improving the speed and reliability of otolith classification. They also emphasize that the choice of method should be guided by the specific needs of the application, particularly in terms of accuracy requirements, interpretability, and available computational resources.
+   Future Enhancements
+Future enhancements can focus on improving the analytical capability and overall performance of the soft computing–based sentiment analysis system. One important development would be the inclusion of emotion category classification, allowing the system to recognize specific emotional states such as happiness, sadness, anger, and fear instead of only identifying general sentiment polarity.
+Another enhancement involves integrating advanced deep learning models such as GRUs or LSTMs to improve contextual understanding and sentiment prediction accuracy. These models can better capture complex language structures and provide more reliable analysis.Additionally, expanding the system to support multiple languages would increase its applicability in diverse environments, enabling sentiment analysis across a wider range of textual data sources.
+References
+[1] B. Liu, Sentiment Analysis and Opinion Mining. San Rafael, CA: Morgan &amp; Claypool Publishers, 2012.
+[2] S. Bird, E. Klein, and E. Loper, Natural Language Processing with Python. Sebastopol, CA: O’Reilly Media, 2009.
+[3] C. D. Manning, P. Raghavan, and H. Schütze, Introduction to Information Retrieval. Cambridge, U.K.: Cambridge University Press, 2008.
+[4] T. Mikolov, K. Chen, G. Corrado, and J. Dean, “Efficient estimation of word representations in vector space,” 2013, arXiv:1301.3781. [Online]. Available: https://arxiv.org/abs/1301.3781
+[5] A. Severyn and A. Moschitti, “Twitter sentiment analysis with deep convolutional neural networks,” in Proc. 38th Int. ACM SIGIR Conf. Research and Development in Information Retrieval, Santiago, Chile, 2015, pp. 959–962.
+[6] D. Jurafsky and J. H. Martin, Speech and Language Processing, 3rd ed. Upper Saddle River, NJ: Pearson, 2021.
+[7] Y. Goldberg, Neural Network Methods for Natural Language Processing. San Rafael, CA: Morgan &amp; Claypool Publishers, 2017.
+[8] A. Kumar and T. M. Sebastian, “Sentiment analysis using machine learning techniques: A survey,” International Journal of Recent Technology and Engineering, vol. 8, no. 2, pp. 425–429, July 2019.
+

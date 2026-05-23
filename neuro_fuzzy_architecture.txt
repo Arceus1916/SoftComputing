@@ -1,0 +1,71 @@
+Otolith Analysis System: Neuro-Fuzzy Classifier Architecture
+============================================================
+
+The Otolith Classification System utilizes a sophisticated Hybrid Neuro-Fuzzy network built on top of Convolutional Neural Networks (CNNs). This section outlines the architecture, data flow, and training methodologies implemented to classify morphological patterns into distinct fish species.
+
+1. High-Level Architecture Overview
+-----------------------------------
+The classification engine acts as an end-to-end differentiable model spanning two major functional blocks:
+  1. The CNN Feature Extractor (Backbone)
+  2. The Fuzzy Inference Mapping Layer 
+
+Unlike standard dense mapping layers (Linear(..., num_classes)) commonly used in image classification, this model projects ConvNet features directly into a differentiable "fuzzy rule space". The similarity of the image to learned fuzzy sets dictates the classification membership distributions.
+
+2. Convolutional Feature Extractor
+----------------------------------
+The network consumes variable-size otolith images normalized to 3x224x224 dimensions via TorchVision transforms.
+
+Architecture Layers:
+- Conv Block 1: 
+   * Input: [Batch, 3, 224, 224]
+   * Conv2d (3 in, 32 out, kernel 3x3, padding 1) + ReLU
+   * MaxPool2d (2x2)
+   * Output: [Batch, 32, 112, 112]
+- Conv Block 2: 
+   * Input: [Batch, 32, 112, 112]
+   * Conv2d (32 in, 64 out, kernel 3x3, padding 1) + ReLU
+   * MaxPool2d (2x2)
+   * Output: [Batch, 64, 56, 56]
+- Conv Block 3:
+   * Input: [Batch, 64, 56, 56]
+   * Conv2d (64 in, 128 out, kernel 3x3, padding 1) + ReLU
+   * MaxPool2d (2x2)
+   * Output: [Batch, 128, 28, 28]
+
+The spatial dimensions are flattened, outputting a highly dimensional tensor representing complex geometric bounds, growth rings, and macro-structural shapes intrinsic to localized species' otoliths.
+A Fully Connected linear block (128*28*28 -> 512 dimensions), alongside a BatchNorm1d layer, stabilizes feature covariance. 
+
+3. Fuzzy System Architecture
+----------------------------
+The extracted dimension footprint (512-dim embedding) is passed through a Takagi-Sugeno/Mamdani simplified mapping.
+
+A. Rule Anchors (Centers):
+Instead of typical dense weights, the Fuzzy layer initializes a parameter tensor corresponding to the Centers of `num_rules` rule clusters. 
+- Shape: [num_rules, 512]
+- Each "Rule Parameter" corresponds exactly to an anchor encoding the central traits of an overlapping classification class.
+
+B. Distancing & Membership (Fuzzification):
+The model processes the similarity of the incoming image embedding relative to these learned rule centers using Euclidean distances:
+`distances = torch.cdist(features, self.centers, p=2.0)`
+
+The membership "truth" degree for any classification is treated as inversely proportional to the Euclidean distance in semantic space:
+`memberships = -distances` (Returned as raw logits in training).
+
+4. Training and Inference
+-------------------------
+A. Neural Training:
+PyTorch optimizers evaluate prediction performance using `CrossEntropyLoss`. Because the fuzzy distance logic interprets outputs as pure scalar logits, CrossEntropyLoss calculates the `softmax` distance distributions:
+`Loss = -log(exp(memberships[class]) / sum(exp(memberships[c])))`
+This explicitly pulls the rule anchor corresponding to the correct target class closer to the image embedding while actively pushing alternate rule anchors away in a fully differentiable backpropagation manner. It forces topological clustering in the 512-feature hyperspace.
+
+B. Augmentation Pipeline:
+Training utilizes a sophisticated suite of heuristics:
+- Random 15-degree rotations mimic positional variations in slide placement.
+- ColorJitter adjusts lighting constraints from microscopes.
+- RandomCrop/Flip ensure structural boundary tracking scales uniformly across sizes.
+
+C. Inference Resolution:
+At evaluation/inference runtime, the network maps the raw logarithmic memberships into percentage confidence thresholds:
+`confidence = F.softmax(log_likelihood_memberships, dim=1)`
+
+Using this mechanism, the Hybrid system bridges Deep Learning feature abstraction algorithms with rule-based interpretability structures via multi-axis clustering, delivering extremely reliable fish species mappings from otolith datasets.
